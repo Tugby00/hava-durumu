@@ -1,13 +1,16 @@
 import requests
+while True:
+    sehir = input ("Şehir (çıkmak için q):")
+    if sehir == "q":
+        break
 
-sehir= input("şehir: ")
+    geo_url = f"https://geocoding-api.open-meteo.com/v1/search?name={sehir}&count=1"
+    geo = requests.get(geo_url).json()
 
-geo_url = f"https://geocoding-api.open-meteo.com/v1/search?name={sehir}&count=1"
-geo = requests.get(geo_url).json()
+    if "results" not in geo:
+        print("Şehir bulunamadı, tekrar dene.")
+        continue
 
-if "results" not in geo:
-    print("Şehir bulunamadı.")
-else:
     yer = geo["results"][0]
     enlem = yer["latitude"]
     boylam = yer["longitude"]
